@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TATE</string>
+    <string name="app_full_name">የትራንስፖርት ረዳት እና የግብይት ሞተር</string>
+    <string name="telebirr_listener_service_name">TATE ቴሌብር ክፍያ ማወቂያ</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">መነሻ</string>
+    <string name="nav_reports">ሪፖርቶች</string>
+    <string name="nav_settings">ቅንብሮች</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title">እንኳን ወደ TATE በደህና መጡ</string>
+    <string name="onboarding_subtitle">ለኢትዮጵያ የህዝብ ትራንስፖርት እና ታክሲ ሹፌሮች ከመስመር ውጭ የሚሰራ የክፍያ መዝገብ</string>
+    <string name="driver_name_label">የሹፌር ስም (ግዴታ) *</string>
+    <string name="driver_name_placeholder">ለምሳሌ፦ አበበ ከበደ</string>
+    <string name="driver_name_required_error">እባክዎ የሹፌር ስም ያስገቡ</string>
+    <string name="vehicle_info_section">የተሽከርካሪ መረጃ (አማራጭ)</string>
+    <string name="vehicle_plate_label">የሰሌዳ ቁጥር</string>
+    <string name="vehicle_plate_placeholder">ለምሳሌ፦ 3-A45210</string>
+    <string name="vehicle_model_label">የተሽከርካሪ ዓይነት / መስመር</string>
+    <string name="vehicle_model_placeholder">ለምሳሌ፦ ሚኒባስ / መገናኛ - ቦሌ</string>
+    <string name="language_label">ቋንቋ</string>
+    <string name="language_amharic">አማርኛ</string>
+    <string name="language_english">English</string>
+    <string name="calendar_label">የቀን መቁጠሪያ</string>
+    <string name="calendar_ethiopian">የኢትዮጵያ</string>
+    <string name="calendar_gregorian">ግሪጎሪያን</string>
+    <string name="theme_label">ገጽታ</string>
+    <string name="theme_system">የስልክ ምርጫ</string>
+    <string name="theme_light">ብርሃን</string>
+    <string name="theme_dark">ጨለማ</string>
+    <string name="start_driving_cta">ጀምር</string>
+
+    <!-- Home Screen -->
+    <string name="home_active_trip">ንቁ ጉዞ #%1$d</string>
+    <string name="home_trip_label_with_name">ጉዞ #%1$d • %2$s</string>
+    <string name="home_no_active_trip">ጉዞ አልተጀመረም</string>
+    <string name="action_new_trip">አዲስ ጉዞ</string>
+    <string name="action_add_cash">ጥሬ ገንዘብ</string>
+    <string name="new_trip_dialog_title">አዲስ ጉዞ ጀምር</string>
+    <string name="new_trip_route_label">መስመር ወይም ማስታወሻ (አማራጭ)</string>
+    <string name="new_trip_route_placeholder">ለምሳሌ፦ ፒያሳ - ሳሪስ</string>
+    <string name="action_start_trip">ጉዞ ጀምር</string>
+    <string name="action_cancel">ሰርዝ</string>
+    <string name="action_save">አስቀምጥ</string>
+    <string name="action_delete">አጥፋ</string>
+    <string name="action_edit">አስተካክል</string>
+    <string name="action_confirm">አረጋግጥ</string>
+    <string name="empty_transactions_title">ዛሬ ምንም ክፍያ አልተመዘገበም</string>
+    <string name="empty_transactions_subtitle">የቴሌብር ክፍያዎች በራስ-ሰር ይታያሉ፤ ወይም የጥሬ ገንዘብ ክፍያ ለመጨመር + ጥሬ ገንዘብን ይንኩ።</string>
+    <string name="badge_telebirr">ቴሌብር</string>
+    <string name="badge_cash">ጥሬ ገንዘብ</string>
+    <string name="badge_auto_verified">በራስ-ሰር የተረጋገጠ</string>
+    <string name="currency_etb">ብር</string>
+    <string name="trip_tag">ጉዞ #%1$d</string>
+    <string name="default_cash_note">የተሳፋሪ ክፍያ</string>
+
+    <!-- Add / Edit Cash Dialog -->
+    <string name="add_cash_title">የጥሬ ገንዘብ ክፍያ ጨምር</string>
+    <string name="edit_cash_title">የጥሬ ገንዘብ ክፍያ አስተካክል</string>
+    <string name="amount_etb_label">መጠን (ብር)</string>
+    <string name="note_optional_label">ማስታወሻ (አማራጭ)</string>
+    <string name="invalid_amount_error">እባክዎ ትክክለኛ የብር መጠን ያስገቡ</string>
+    <string name="delete_cash_confirm_title">ክፍያውን ይሰረዝ?</string>
+    <string name="delete_cash_confirm_message">ይህ %1$s ብር የጥሬ ገንዘብ ክፍያ በቋሚነት ይሰረዛል።</string>
+
+    <!-- Reports Screen -->
+    <string name="reports_title">ሪፖርቶች</string>
+    <string name="reports_locked_title">ሪፖርቶች ተቆልፈዋል</string>
+    <string name="reports_locked_subtitle">የገንዘብ እና የተሳፋሪ ማጠቃለያዎችን ለማየት ይክፈቱ።</string>
+    <string name="pin_input_label">PIN ያስገቡ</string>
+    <string name="recovery_code_input_label">የማገገሚያ ኮድ ያስገቡ</string>
+    <string name="action_unlock">ክፈት</string>
+    <string name="action_use_biometric">በጣት አሻራ / ፊት ክፈት</string>
+    <string name="action_use_recovery_code">የማገገሚያ ኮድ ተጠቀም</string>
+    <string name="action_use_pin">PIN ተጠቀም</string>
+    <string name="action_lock_reports">ቆልፍ</string>
+    <string name="action_forgot_both">PIN እና ማገገሚያ ኮድ ጠፍቷል?</string>
+    <string name="invalid_pin_error">የተሳሳተ PIN ነው</string>
+    <string name="invalid_recovery_error">የተሳሳተ የማገገሚያ ኮድ ነው</string>
+    <string name="reset_security_title">ደህንነትን ዳግም ያስጀምሩ?</string>
+    <string name="reset_security_warning">PIN እና የማገገሚያ ኮድ ከጠፉ ደህንነትን ዳግም ማስጀመር ቀደም ሲል የተጠበቁ ሪፖርቶችን ለዘላለም እንዳይታዩ ያደርጋል። ይህን እርምጃ መመለስ አይቻልም።</string>
+    <string name="action_reset_permanently">ዳግም አስጀምር እና የድሮ ሪፖርቶችን አጥፋ</string>
+
+    <string name="report_total_revenue">ጠቅላላ ገቢ</string>
+    <string name="report_total_passengers">ጠቅላላ ተሳፋሪዎች</string>
+    <string name="report_total_trips">ጠቅላላ ጉዞዎች</string>
+    <string name="report_telebirr_total">ቴሌብር</string>
+    <string name="report_cash_total">ጥሬ ገንዘብ</string>
+    <string name="report_passengers_count">%1$d ተሳፋሪዎች</string>
+    <string name="report_daily_breakdown">የቀን ማጠቃለያ</string>
+    <string name="report_empty">እስካሁን ምንም የሪፖርት መረጃ የለም</string>
+    <string name="report_protected_unavailable">ቀደም ሲል የተጠበቀ መረጃ አይገኝም</string>
+    <string name="report_biometric_prompt_title">የTATE ሪፖርቶችን ይክፈቱ</string>
+    <string name="report_biometric_prompt_subtitle">የገንዘብ ማጠቃለያዎችን ለማየት ማንነትዎን ያረጋግጡ</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">ቅንብሮች</string>
+    <string name="settings_driver_section">የሹፌር መገለጫ</string>
+    <string name="settings_preferences_section">ምርጫዎች</string>
+    <string name="settings_telebirr_section">የቴሌብር ማወቂያ</string>
+    <string name="settings_threshold_label">ከፍተኛ የቴሌብር ክፍያ ገደብ (ብር)</string>
+    <string name="settings_threshold_helper">ከዚህ መጠን በታች (&lt; %1$s ብር) የሆኑ የቴሌብር ክፍያዎች ብቻ ይቆጠራሉ። ለውጦች ለአዲስ ግብይቶች ብቻ ተፈጻሚ ይሆናሉ።</string>
+    <string name="settings_threshold_error">እባክዎ ከ 0 በላይ ቁጥር ያስገቡ</string>
+    <string name="settings_notification_access">የማሳወቂያ መዳረሻ (Notification Access)</string>
+    <string name="settings_notification_enabled">ነቅቷል — ቴሌብር በራስ-ሰር ይታወቃል</string>
+    <string name="settings_notification_disabled">አልነቃም — ቴሌብርን በራስ-ሰር ለማወቅ ያንቁ</string>
+    <string name="settings_open_notification_access">ቅንብር ክፈት</string>
+    <string name="settings_security_section">የሪፖርት ደህንነት</string>
+    <string name="settings_security_enabled">የሪፖርት መቆለፊያ ነቅቷል</string>
+    <string name="settings_security_disabled">የሪፖርት መቆለፊያ አልነቃም</string>
+    <string name="settings_enable_security">የሪፖርት መቆለፊያ አንቃ</string>
+    <string name="settings_disable_security">መቆለፊያ አጥፋ</string>
+    <string name="settings_biometric_toggle">በጣት አሻራ / ፊት መክፈት</string>
+    <string name="setup_security_title">የሪፖርት PIN ያዘጋጁ</string>
+    <string name="setup_pin_label">ቢያንስ 4 አሃዝ PIN</string>
+    <string name="setup_pin_confirm_label">PIN ያረጋግጡ</string>
+    <string name="setup_pin_error">PIN ቢያንስ 4 አሃዝ መሆን አለበት እና መመሳሰል አለበት</string>
+    <string name="recovery_code_banner_title">የማገገሚያ ኮድዎን ይጻፉ!</string>
+    <string name="recovery_code_banner_body">PINዎን ከረሱ ሪፖርቶችዎን ለመክፈት ይህን ኮድ ብቻ ይጠቀማሉ። ሁለቱም ከጠፉ የድሮ ሪፖርቶች ለዘላለም አይገኙም፦</string>
+    <string name="action_saved_recovery_code">ጽፌዋለሁ</string>
+
+    <string name="settings_activation_section">የመተግበሪያ ማረጋገጫ</string>
+    <string name="activation_id_label">የመጫኛ መለያ (Installation ID)</string>
+    <string name="activation_status_active">ነቅቷል (Activated)</string>
+    <string name="activation_status_unactivated">ያልነቃ (Standard Offline)</string>
+    <string name="activation_token_label">የማንቂያ ፊርማ ኮድ (Activation Token)</string>
+    <string name="action_verify_activation">አረጋግጥ</string>
+    <string name="activation_invalid_error">ልክ ያልሆነ ወይም የተሳሳተ የማንቂያ ኮድ</string>
+    <string name="settings_saved_snackbar">ቅንብሮች ተቀምጠዋል</string>
+    <string name="settings_retention_note">ዝርዝር ታሪክ በቀን እስከ 50 ግብይቶች ይያዛል፤ የቀን ድምር ሪፖርቶች ግን ይቀመጣሉ።</string>
+
+    <!-- Phase 1 Branding, Welcome Tutorial & Navigation -->
+    <string name="app_subtitle_english_primary">Transport Assistant &amp; Transaction Engine</string>
+    <string name="nav_add_payment">ክፍያ ጨምር</string>
+    <string name="nav_trips">ጉዞዎች</string>
+    <string name="nav_help">እገዛ እና ድጋፍ</string>
+    <string name="nav_about">ስለ TATE</string>
+    <string name="menu_open_drawer">ማውጫ ክፈት</string>
+
+    <!-- Welcome & Interactive Tutorial -->
+    <string name="welcome_intro">ለኢትዮጵያ የህዝብ ትራንስፖርት እና ታክሲ ሹፌሮች ፈጣን፣ ከመስመር ውጭ የሚሰራ የክፍያ እና የጉዞ መዝገብ ረዳት።</string>
+    <string name="tutorial_skip">ዝለል</string>
+    <string name="tutorial_next">ቀጣይ</string>
+    <string name="tutorial_back">ተመለስ</string>
+    <string name="tutorial_step_1_title">የቴሌብር እና የጥሬ ገንዘብ ክፍያዎች</string>
+    <string name="tutorial_step_1_body">የተሳፋሪ ክፍያዎችን በግልጽ ይመዝግቡ። የመነሻ ገጹ ግላዊነትዎን ለመጠበቅ እያንዳንዱን ክፍያ ብቻ ያሳያል።</string>
+    <string name="tutorial_step_2_title">ጉዞዎችን በቀላሉ ያደራጁ</string>
+    <string name="tutorial_step_2_body">ለእያንዳንዱ መስመር አዲስ ጉዞ በአንድ ንክኪ ይጀምሩ እና የተሳፋሪ ስምና ስልክ ቁጥር ይያዙ።</string>
+    <string name="tutorial_step_3_title">100% ከመስመር ውጭ እና የአማርኛ ድጋፍ</string>
+    <string name="tutorial_step_3_body">ያለ ኢንተርኔት በአማርኛ ወይም በእንግሊዝኛ፣ በኢትዮጵያ ወይም በግሪጎሪያን ቀን መቁጠሪያ ይሰራል።</string>
+    <string name="tutorial_finish_to_setup">ወደ ሹፌር መረጃ ቀጥል</string>
+
+    <!-- Driver Setup & Vehicle Type -->
+    <string name="vehicle_type_label">የተሽከርካሪ ዓይነት</string>
+    <string name="vehicle_type_placeholder">ለምሳሌ፦ ሚኒባስ / ላዳ ታክሲ</string>
+
+    <!-- Home & Add Payment Passenger Details -->
+    <string name="passenger_name_label">የተሳፋሪ ስም (አማራጭ)</string>
+    <string name="passenger_name_placeholder">ለምሳሌ፦ ዳዊት ተስፋዬ</string>
+    <string name="passenger_phone_label">የተሳፋሪ ስልክ ቁጥር (አማራጭ)</string>
+    <string name="passenger_phone_placeholder">ለምሳሌ፦ 0911223344</string>
+    <string name="passenger_unknown">ተሳፋሪ</string>
+    <string name="add_payment_screen_title">ክፍያ ጨምር</string>
+    <string name="add_payment_subtitle">የተሳፋሪ ክፍያ መረጃ ያስገቡ (ጥሬ ገንዘብ)</string>
+    <string name="payment_saved_message">ክፍያው ተመዝግቧል</string>
+
+    <!-- Trips Screen -->
+    <string name="trips_title">ጉዞዎች</string>
+    <string name="trips_empty">እስካሁን የተጀመረ ጉዞ የለም።</string>
+    <string name="trip_status_active">ንቁ ጉዞ</string>
+    <string name="trip_status_completed">ተጠናቋል</string>
+    <string name="trip_started_at">የተጀመረው፦ %1$s</string>
+    <string name="trip_ended_at">ያበቃው፦ %1$s</string>
+
+    <!-- Help & Support Screen -->
+    <string name="help_title">እገዛ እና ድጋፍ</string>
+    <string name="help_card_home_title">የመነሻ ዳሽቦርድ</string>
+    <string name="help_card_home_body">የመነሻ ገጹ የእያንዳንዱን ተሳፋሪ ክፍያ፣ ስም፣ ስልክ ቁጥር፣ ሰዓት እና የክፍያ ዘዴ ያሳያል። ድምር ገቢ እና ሪፖርቶች በመነሻ ገጽ ላይ አይታዩም።</string>
+    <string name="help_card_telebirr_title">የቴሌብር ማወቂያ</string>
+    <string name="help_card_telebirr_body">ከቅንብሮች የማሳወቂያ መዳረሻን (Notification Access) ሲያነቁ ከ100 ብር በታች ያሉ የቴሌብር ክፍያዎች በራስ-ሰር ይመዘገባሉ።</string>
+    <string name="help_card_trips_title">ጉዞዎች እና ጥሬ ገንዘብ</string>
+    <string name="help_card_trips_body">አዲስ መስመር ሲጀምሩ «አዲስ ጉዞ» ይንኩ። የጥሬ ገንዘብ ክፍያዎችን በ«ክፍያ ጨምር» በኩል መመዝገብ፣ ማስተካከል እና መሰረዝ ይችላሉ።</string>
+    <string name="help_replay_tutorial">የመጀመሪያ መመሪያን እንደገና ይመልከቱ</string>
+
+    <!-- About TATE Screen -->
+    <string name="about_title">ስለ TATE</string>
+    <string name="about_description">TATE (Transport Assistant &amp; Transaction Engine) ለኢትዮጵያ የህዝብ ትራንስፖርት እና ታክሲ ሹፌሮች የተዘጋጀ ከመስመር ውጭ የሚሰራ የክፍያ እና የጉዞ መከታተያ መተግበሪያ ነው።</string>
+    <string name="about_version_label">ስሪት</string>
+    <string name="about_version_value">1.0</string>
+    <string name="about_offline_badge">ያለ ኢንተርኔት ሙሉ በሙሉ ይሰራል</string>
+    <string name="about_privacy_note">ሁሉም መረጃዎች በስልክዎ ላይ ብቻ ይቀመጣሉ። ምንም የደመና መለያ ወይም ማስታወቂያ የለውም።</string>
+
+    <!-- Phase 2 Payment Management: Manual Telebirr, Quick Cash, Search & Filters, SMS & Alerts -->
+    <string name="payment_mode_quick_cash">ፈጣን ጥሬ ገንዘብ</string>
+    <string name="payment_mode_manual_telebirr">ቴሌብር (በእጅ)</string>
+    <string name="quick_cash_title">ፈጣን የጥሬ ገንዘብ መመዝገቢያ</string>
+    <string name="quick_cash_subtitle">መጠን ግዴታ ነው። የመንገደኛ ስም፣ ስልክ እና ቀን/ሰዓት አማራጭ ናቸው።</string>
+    <string name="manual_telebirr_subtitle">የቴሌብር ክፍያ በእጅ ይመዝግቡ (ከ%1$s ብር በታች መሆን አለበት)።</string>
+    <string name="telebirr_tx_id_optional_label">የግብይት መለያ / Txn ID (አማራጭ)</string>
+    <string name="telebirr_tx_id_placeholder">ለምሳሌ፦ DLB8FDJ4C0</string>
+    <string name="payment_datetime_label">የክፍያ ቀን እና ሰዓት</string>
+    <string name="action_change_date">ቀን ቀይር</string>
+    <string name="action_change_time">ሰዓት ቀይር</string>
+    <string name="telebirr_threshold_exceeded_error">የቴሌብር ክፍያ ከ %1$s ብር በታች መሆን አለበት</string>
+    <string name="telebirr_duplicate_tx_error">ይህ የግብይት መለያ (%1$s) ቀድሞ ተመዝግቧል</string>
+
+    <string name="badge_auto_telebirr">ቴሌብር • ራስ-ሰር</string>
+    <string name="badge_manual_telebirr">ቴሌብር • በእጅ</string>
+    <string name="badge_manual_cash">ጥሬ ገንዘብ • በእጅ</string>
+    <string name="edit_payment_title">ክፍያ አስተካክል</string>
+    <string name="delete_payment_confirm_title">ክፍያውን ይሰረዝ?</string>
+    <string name="delete_payment_confirm_message">ይህ %1$s ብር ክፍያ በቋሚነት ይሰረዛል።</string>
+
+    <string name="search_transactions_hint">በስም፣ ስልክ፣ የግብይት መለያ ወይም ቀን ይፈልጉ</string>
+    <string name="filter_all">ሁሉም</string>
+    <string name="filter_telebirr">ቴሌብር</string>
+    <string name="filter_cash">ጥሬ ገንዘብ</string>
+    <string name="filter_date_range">የቀን ክልል</string>
+    <string name="filter_clear">አጽዳ</string>
+    <string name="filter_no_matches_title">ከፍለጋዎ ጋር የሚዛመድ ክፍያ የለም</string>
+    <string name="filter_no_matches_subtitle">የፍለጋ ቃሉን ወይም የቀን ክልሉን አጽድተው እንደገና ይሞክሩ።</string>
+    <string name="date_range_picker_title">የቀን ክልል ይምረጡ</string>
+
+    <string name="settings_sms_permission_title">የቴሌብር SMS (127) ፈቃድ</string>
+    <string name="settings_sms_granted">ነቅቷል — ከ 127 የሚመጡ የቴሌብር SMS በራስ-ሰር ይታወቃሉ</string>
+    <string name="settings_sms_denied">ከ 127 የሚላኩ የቴሌብር ክፍያ SMS መልዕክቶችን ብቻ በስልክዎ ላይ በራስ-ሰር ለመመዝገብ የSMS ፈቃድ ያስፈልጋል።</string>
+    <string name="settings_sms_grant_cta">ፈቃድ ስጥ</string>
+    <string name="settings_sms_open_app_settings">የመተግበሪያ ቅንብር</string>
+
+    <string name="settings_alerts_section">የክፍያ ማንቂያዎች</string>
+    <string name="settings_mute_all_alerts">ሁሉንም ማንቂያዎች አጥፋ (Mute)</string>
+    <string name="settings_alert_sound">የድምጽ ማንቂያ</string>
+    <string name="settings_alert_sound_desc">የስልኩን መደበኛ የማሳወቂያ ድምጽ ይጠቀማል</string>
+    <string name="settings_alert_vibration">የንዝረት ማንቂያ</string>
+    <string name="settings_alert_vibration_desc">ተቀባይነት ያለው ክፍያ ሲገባ ያንዝራል</string>
+
+    <!-- Phase 3: Trips, Reports Categories, Charts & Export -->
+    <string name="trips_instant_reset_hint">«አዲስ ጉዞ» ሲነካ ያለ ማረጋገጫ ወዲያውኑ የአሁኑን ጉዞ ዘግቶ አዲስ ጉዞ ይጀምራል። ጉዞዎች እኩለ ሌሊት (የኢትዮጵያ ሰዓት) በራስ-ሰር ይዘጋሉ።</string>
+    <string name="trips_quick_reset_no_route">ያለ መስመር ዳግም አስጀምር</string>
+    <string name="trip_edit_route_title">የጉዞ መስመር (አማራጭ)</string>
+    <string name="trip_started_banner">አዲስ ጉዞ #%1$d ተጀምሯል</string>
+
+    <string name="report_cat_daily">የቀን</string>
+    <string name="report_cat_weekly">ሳምንታዊ</string>
+    <string name="report_cat_monthly">ወርሃዊ</string>
+    <string name="report_cat_yearly">ዓመታዊ</string>
+    <string name="report_cat_trip">ጉዞ</string>
+
+    <string name="report_combined_income">ጠቅላላ ድምር ገቢ</string>
+    <string name="report_transaction_count">ግብይቶች</string>
+    <string name="report_avg_per_passenger">በተሳፋሪ አማካይ</string>
+    <string name="report_income_breakdown">የገቢ ክፍፍል</string>
+    <string name="report_highest_day">ከፍተኛ ገቢ ቀን</string>
+    <string name="report_lowest_day">ዝቅተኛ ገቢ ቀን</string>
+    <string name="report_period_breakdown">ዝርዝር ሪፖርት</string>
+    <string name="report_weekly_breakdown">ሳምንታዊ ዝርዝር</string>
+    <string name="report_monthly_breakdown">ወርሃዊ ዝርዝር</string>
+    <string name="report_yearly_breakdown">ዓመታዊ ዝርዝር</string>
+    <string name="report_trip_breakdown">የጉዞ ታሪክ እና ገቢ</string>
+    <string name="report_tx_count_short">%1$d ግብይቶች</string>
+
+    <string name="chart_income_title">የገቢ ንጽጽር (ቴሌብር ከ ጥሬ ገንዘብ)</string>
+    <string name="chart_passengers_title">የተሳፋሪዎች ብዛት</string>
+    <string name="chart_empty_data">ለዚህ ክልል የገበታ መረጃ የለም</string>
+
+    <string name="export_pdf_button">PDF</string>
+    <string name="export_excel_button">Excel (.xlsx)</string>
+    <string name="export_dialog_title">ሪፖርት ላክ / አስቀምጥ</string>
+    <string name="export_save_device">በስልክ ላይ አስቀምጥ</string>
+    <string name="export_share">አጋራ</string>
+    <string name="export_saved_success">ሪፖርቱ በስልክዎ ላይ ተቀምጧል</string>
+    <string name="export_failed_error">ሪፖርቱን ማዘጋጀት አልተቻለም</string>
+
+    <!-- Phase 4: Security, PIN Change/Recovery & Offline Activation -->
+    <string name="activation_screen_title">የTATE ከመስመር ውጭ ማረጋገጫ</string>
+    <string name="activation_screen_subtitle">TATEን መጠቀም ከመጀመርዎ በፊት የገንቢ ፈቃድ ያስፈልጋል። ይህ ሂደት ሙሉ በሙሉ ያለ ኢንተርኔት ይሰራል።</string>
+    <string name="activation_step_copy_share">1. ከዚህ በታች ያለውን የመጫኛ መለያ (Installation ID) ቅዱ ወይም ለገንቢው ያጋሩ።</string>
+    <string name="activation_step_paste_verify">2. ከገንቢው የተላከውን የተፈረመ የማንቂያ ኮድ ይለጥፉ እና «አንቃ»ን ይንኩ።</string>
+    <string name="action_copy">ቅዳ</string>
+    <string name="action_share">አጋራ</string>
+    <string name="action_paste">ለጥፍ</string>
+    <string name="action_activate_app">TATEን አንቃ</string>
+    <string name="copied_to_clipboard">ወደ ቅንጥብ ሰሌዳ ተቀድቷል</string>
+    <string name="share_installation_id_subject">የTATE መጫኛ መለያ</string>
+    <string name="activation_error_invalid_format">የተሳሳተ የማንቂያ ኮድ ቅርጸት</string>
+    <string name="activation_error_invalid_signature">ልክ ያልሆነ የዲጂታል ፊርማ</string>
+    <string name="activation_error_wrong_installation">ይህ ኮድ ለሌላ መጫኛ (Installation ID) የተሰጠ ነው</string>
+    <string name="activation_error_expired">የዚህ የማንቂያ ኮድ ጊዜ አልፎበታል</string>
+    <string name="activation_error_already_used">ይህ የማንቂያ ኮድ ቀድሞ ጥቅም ላይ ውሏል</string>
+    <string name="activation_error_already_activated">ይህ መጫኛ ቀድሞ ነቅቷል</string>
+    <string name="activation_success_message">TATE በተሳካ ሁኔታ ነቅቷል</string>
+
+    <string name="settings_change_pin">PIN ቀይር</string>
+    <string name="change_pin_title">የሪፖርት PIN ቀይር</string>
+    <string name="current_pin_label">የአሁኑ PIN</string>
+    <string name="new_pin_label">አዲስ PIN (ቢያንስ 4 አሃዝ)</string>
+    <string name="confirm_new_pin_label">አዲስ PIN ያረጋግጡ</string>
+    <string name="pin_changed_success">PIN ተቀይሯል</string>
+    <string name="incorrect_current_pin_error">የአሁኑ PIN ትክክል አይደለም</string>
+    <string name="settings_create_recovery_code">አዲስ የማገገሚያ ኮድ ፍጠር</string>
+    <string name="create_recovery_title">የማገገሚያ ኮድ ፍጠር</string>
+    <string name="create_recovery_desc">አዲስ የማገገሚያ ኮድ ለመፍጠር እና የድሮውን ለመሻር የአሁኑን PIN ያስገቡ።</string>
+    <string name="action_create_code">ኮድ ፍጠር</string>
+
+    <string name="recovery_mode_subtitle">የማገገሚያ ኮድዎን ያስገቡ እና አዲስ PIN ያዘጋጁ።</string>
+    <string name="action_recover_and_set_pin">አረጋግጥ እና አዲስ PIN አዘጋጅ</string>
+    <string name="pin_recovered_success">አዲስ PIN ተዘጋጅቷል</string>
+
+    <!-- Phase 5: Permissions Explanation, Battery Optimization & Distribution Fallbacks -->
+    <string name="sms_rationale_dialog_title">የቴሌብር SMS (127) ፈቃድ ለምን ያስፈልጋል?</string>
+    <string name="sms_rationale_dialog_body">TATE ከ 127 የሚመጡ የቴሌብር የክፍያ SMS መልዕክቶችን ብቻ በስልክዎ ላይ ከመስመር ውጭ ለመመዝገብ የSMS ፈቃድ ይጠይቃል። የግል መልዕክቶች አይነበቡም ወይም ከስልክ አይወጡም። በአንዳንድ የAndroid ስሪቶች ወይም የመተግበሪያ ማከፋፈያ መደብሮች (እንደ Play Store) የSMS ፈቃድ ካልተፈቀደ የማሳወቂያ መዳረሻን (Notification Access) ወይም በእጅ ቴሌብር መመዝገብን መጠቀም ይችላሉ።</string>
+    <string name="settings_permissions_why_title">TATE ፈቃዶችን ለምን ይጠቀማል?</string>
+    <string name="settings_permissions_why_body">• SMS (127)፦ ገቢ የቴሌብር ክፍያዎችን በራስ-ሰር ያነባል (በሁሉም ስሪት ወይም ማከፋፈያ ካልተፈቀደ Notification Access ወይም በእጅ መመዝገብ ይሰራል)።\n• የማሳወቂያ መዳረሻ፦ ያለ SMS ፈቃድ የቴሌብር ማሳወቂያዎችን በራስ-ሰር ለመመዝገብ ያገለግላል።\n• ንዝረት እና ድምጽ፦ በሚያሽከረክሩበት ጊዜ ክፍያ ሲገባ ወዲያውኑ ያሳውቃል።\n• የጣት አሻራ / ፊት፦ ለሪፖርቶች አማራጭ መቆለፊያ (PIN ሁልጊዜ እንደ ምትክ ይሰራል)።\n• ከስልክ መነሳት በኋላ (Reboot)፦ ስልኩ ከጠፋ በኋላ የእኩለ ሌሊት ጉዞ መዝጊያ እና የቀን ሪፖርትን በራስ-ሰር ያስጀምራል።</string>
+    <string name="settings_battery_title">የባትሪ ቁጠባ ሁኔታ (Background)</string>
+    <string name="settings_battery_unrestricted">ያልተገደበ — የጀርባ SMS እና የእኩለ ሌሊት ሪፖርት በትክክል ይሰራሉ</string>
+    <string name="settings_battery_optimized">ተገድቧል — የስልክ ባትሪ ቆጣቢ የጀርባ SMS ማወቂያን ሊያዘገይ ይችላል</string>
+    <string name="settings_battery_open_settings">የባትሪ ቅንብር</string>
+</resources>

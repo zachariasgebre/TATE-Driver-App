@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TATE</string>
+    <string name="app_full_name">Transport Assistant &amp; Transaction Engine</string>
+    <string name="telebirr_listener_service_name">TATE Telebirr Payment Detector</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_reports">Reports</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title">Welcome to TATE</string>
+    <string name="onboarding_subtitle">Offline fare and transaction assistant for Ethiopian public transport and taxi drivers</string>
+    <string name="driver_name_label">Driver Name (Required) *</string>
+    <string name="driver_name_placeholder">e.g. Abebe Kebede</string>
+    <string name="driver_name_required_error">Please enter the driver name</string>
+    <string name="vehicle_info_section">Vehicle Information (Optional)</string>
+    <string name="vehicle_plate_label">Plate Number</string>
+    <string name="vehicle_plate_placeholder">e.g. 3-A45210</string>
+    <string name="vehicle_model_label">Vehicle Type / Route</string>
+    <string name="vehicle_model_placeholder">e.g. Minibus / Megenagna - Bole</string>
+    <string name="language_label">Language</string>
+    <string name="language_amharic">አማርኛ</string>
+    <string name="language_english">English</string>
+    <string name="calendar_label">Calendar</string>
+    <string name="calendar_ethiopian">Ethiopian</string>
+    <string name="calendar_gregorian">Gregorian</string>
+    <string name="theme_label">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="start_driving_cta">Get Started</string>
+
+    <!-- Home Screen -->
+    <string name="home_active_trip">Active Trip #%1$d</string>
+    <string name="home_trip_label_with_name">Trip #%1$d • %2$s</string>
+    <string name="home_no_active_trip">No trip started yet</string>
+    <string name="action_new_trip">New Trip</string>
+    <string name="action_add_cash">Cash</string>
+    <string name="new_trip_dialog_title">Start New Trip</string>
+    <string name="new_trip_route_label">Route or Note (Optional)</string>
+    <string name="new_trip_route_placeholder">e.g. Piassa - Saris</string>
+    <string name="action_start_trip">Start Trip</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="empty_transactions_title">No transactions recorded today</string>
+    <string name="empty_transactions_subtitle">Incoming Telebirr fares appear automatically, or tap + Cash to record a manual cash fare.</string>
+    <string name="badge_telebirr">Telebirr</string>
+    <string name="badge_cash">Cash</string>
+    <string name="badge_auto_verified">Auto-detected</string>
+    <string name="currency_etb">ETB</string>
+    <string name="trip_tag">Trip #%1$d</string>
+    <string name="default_cash_note">Passenger fare</string>
+
+    <!-- Add / Edit Cash Dialog -->
+    <string name="add_cash_title">Add Cash Payment</string>
+    <string name="edit_cash_title">Edit Cash Payment</string>
+    <string name="amount_etb_label">Amount (ETB)</string>
+    <string name="note_optional_label">Note (Optional)</string>
+    <string name="invalid_amount_error">Please enter a valid positive amount</string>
+    <string name="delete_cash_confirm_title">Delete Payment?</string>
+    <string name="delete_cash_confirm_message">This manual cash entry of %1$s ETB will be permanently deleted.</string>
+
+    <!-- Reports Screen -->
+    <string name="reports_title">Reports</string>
+    <string name="reports_locked_title">Reports Locked</string>
+    <string name="reports_locked_subtitle">Unlock to view financial and passenger summaries.</string>
+    <string name="pin_input_label">Enter PIN</string>
+    <string name="recovery_code_input_label">Enter Recovery Code</string>
+    <string name="action_unlock">Unlock</string>
+    <string name="action_use_biometric">Unlock with Biometrics</string>
+    <string name="action_use_recovery_code">Use Recovery Code</string>
+    <string name="action_use_pin">Use PIN</string>
+    <string name="action_lock_reports">Lock</string>
+    <string name="action_forgot_both">Lost both PIN &amp; Recovery Code?</string>
+    <string name="invalid_pin_error">Incorrect PIN</string>
+    <string name="invalid_recovery_error">Incorrect recovery code</string>
+    <string name="reset_security_title">Reset Security?</string>
+    <string name="reset_security_warning">If both your PIN and recovery code are lost, resetting security will make previously protected reports permanently inaccessible. This action cannot be undone.</string>
+    <string name="action_reset_permanently">Reset &amp; Lose Old Reports</string>
+
+    <string name="report_total_revenue">Total Revenue</string>
+    <string name="report_total_passengers">Total Passengers</string>
+    <string name="report_total_trips">Total Trips</string>
+    <string name="report_telebirr_total">Telebirr</string>
+    <string name="report_cash_total">Cash</string>
+    <string name="report_passengers_count">%1$d passengers</string>
+    <string name="report_daily_breakdown">Daily Breakdown</string>
+    <string name="report_empty">No report summaries yet</string>
+    <string name="report_protected_unavailable">Previously protected report data is unavailable</string>
+    <string name="report_biometric_prompt_title">Unlock TATE Reports</string>
+    <string name="report_biometric_prompt_subtitle">Verify your identity to view financial totals</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_driver_section">Driver Profile</string>
+    <string name="settings_preferences_section">Preferences</string>
+    <string name="settings_telebirr_section">Telebirr Detection</string>
+    <string name="settings_threshold_label">Telebirr Qualifying Threshold (ETB)</string>
+    <string name="settings_threshold_helper">Only Telebirr fares strictly less than this amount (&lt; %1$s ETB) qualify. Changes apply to new transactions only.</string>
+    <string name="settings_threshold_error">Enter an amount greater than 0</string>
+    <string name="settings_notification_access">Notification Access</string>
+    <string name="settings_notification_enabled">Enabled — Telebirr fares auto-detect</string>
+    <string name="settings_notification_disabled">Disabled — Enable to auto-detect Telebirr</string>
+    <string name="settings_open_notification_access">Open Settings</string>
+    <string name="settings_security_section">Report Security</string>
+    <string name="settings_security_enabled">Report Protection Enabled</string>
+    <string name="settings_security_disabled">Report Protection Disabled</string>
+    <string name="settings_enable_security">Enable Report Protection</string>
+    <string name="settings_disable_security">Disable Protection</string>
+    <string name="settings_biometric_toggle">Biometric Unlock</string>
+    <string name="setup_security_title">Set Report PIN</string>
+    <string name="setup_pin_label">PIN (at least 4 digits)</string>
+    <string name="setup_pin_confirm_label">Confirm PIN</string>
+    <string name="setup_pin_error">PIN must be at least 4 digits and match</string>
+    <string name="recovery_code_banner_title">Save Your Recovery Code!</string>
+    <string name="recovery_code_banner_body">If you forget your PIN, this code is the only way to unlock your reports. If both are lost, previous protected reports become permanently inaccessible:</string>
+    <string name="action_saved_recovery_code">I Have Saved It</string>
+
+    <string name="settings_activation_section">App Activation</string>
+    <string name="activation_id_label">Installation ID</string>
+    <string name="activation_status_active">Activated</string>
+    <string name="activation_status_unactivated">Standard Offline</string>
+    <string name="activation_token_label">Signed Activation Token</string>
+    <string name="action_verify_activation">Verify</string>
+    <string name="activation_invalid_error">Invalid activation signature</string>
+    <string name="settings_saved_snackbar">Settings saved</string>
+    <string name="settings_retention_note">Detailed history keeps the latest 50 records per day while preserving daily financial aggregates.</string>
+
+    <!-- Phase 1 Branding, Welcome Tutorial & Navigation -->
+    <string name="app_subtitle_english_primary">Transport Assistant &amp; Transaction Engine</string>
+    <string name="nav_add_payment">Add Payment</string>
+    <string name="nav_trips">Trips</string>
+    <string name="nav_help">Help &amp; Support</string>
+    <string name="nav_about">About TATE</string>
+    <string name="menu_open_drawer">Open navigation menu</string>
+
+    <!-- Welcome & Interactive Tutorial -->
+    <string name="welcome_intro">Offline fare and trip assistant designed for Ethiopian public transport and taxi drivers.</string>
+    <string name="tutorial_skip">Skip</string>
+    <string name="tutorial_next">Next</string>
+    <string name="tutorial_back">Back</string>
+    <string name="tutorial_step_1_title">Track Telebirr &amp; Cash Fares</string>
+    <string name="tutorial_step_1_body">Record passenger fares clearly. Your home dashboard shows individual payments only to protect your privacy.</string>
+    <string name="tutorial_step_2_title">Organize Every Trip</string>
+    <string name="tutorial_step_2_body">Start a new trip in one tap for each route and optionally capture passenger name and phone number.</string>
+    <string name="tutorial_step_3_title">100% Offline &amp; Bilingual</string>
+    <string name="tutorial_step_3_body">Works without internet in Amharic or English, with both Ethiopian and Gregorian calendars.</string>
+    <string name="tutorial_finish_to_setup">Continue to Driver Setup</string>
+
+    <!-- Driver Setup & Vehicle Type -->
+    <string name="vehicle_type_label">Vehicle Type</string>
+    <string name="vehicle_type_placeholder">e.g. Minibus / Lada Taxi</string>
+
+    <!-- Home & Add Payment Passenger Details -->
+    <string name="passenger_name_label">Passenger Name (Optional)</string>
+    <string name="passenger_name_placeholder">e.g. Dawit Tesfaye</string>
+    <string name="passenger_phone_label">Passenger Phone (Optional)</string>
+    <string name="passenger_phone_placeholder">e.g. 0911223344</string>
+    <string name="passenger_unknown">Passenger</string>
+    <string name="add_payment_screen_title">Add Payment</string>
+    <string name="add_payment_subtitle">Record a manual cash fare payment</string>
+    <string name="payment_saved_message">Payment recorded</string>
+
+    <!-- Trips Screen -->
+    <string name="trips_title">Trips</string>
+    <string name="trips_empty">No trips started yet.</string>
+    <string name="trip_status_active">Active</string>
+    <string name="trip_status_completed">Completed</string>
+    <string name="trip_started_at">Started: %1$s</string>
+    <string name="trip_ended_at">Ended: %1$s</string>
+
+    <!-- Help & Support Screen -->
+    <string name="help_title">Help &amp; Support</string>
+    <string name="help_card_home_title">Home Dashboard</string>
+    <string name="help_card_home_body">Home shows each passenger payment with name, phone number, time, and payment method. Daily totals and charts are never shown on Home.</string>
+    <string name="help_card_telebirr_title">Telebirr Detection</string>
+    <string name="help_card_telebirr_body">Enable Notification Access in Settings to automatically record qualifying incoming Telebirr fares under your threshold.</string>
+    <string name="help_card_trips_title">Trips &amp; Manual Cash</string>
+    <string name="help_card_trips_body">Tap New Trip when starting a route. Manual cash fares can be added from Add Payment, edited, or deleted after confirmation.</string>
+    <string name="help_replay_tutorial">View Welcome Tutorial Again</string>
+
+    <!-- About TATE Screen -->
+    <string name="about_title">About TATE</string>
+    <string name="about_description">TATE (Transport Assistant &amp; Transaction Engine) is an offline payment and trip ledger built for Ethiopian public transport and taxi drivers.</string>
+    <string name="about_version_label">Version</string>
+    <string name="about_version_value">1.0</string>
+    <string name="about_offline_badge">Works 100% Offline</string>
+    <string name="about_privacy_note">All records stay locally on your device with no cloud accounts, tracking, or advertisements.</string>
+
+    <!-- Phase 2 Payment Management: Manual Telebirr, Quick Cash, Search & Filters, SMS & Alerts -->
+    <string name="payment_mode_quick_cash">Quick Cash</string>
+    <string name="payment_mode_manual_telebirr">Manual Telebirr</string>
+    <string name="quick_cash_title">Quick Cash Entry</string>
+    <string name="quick_cash_subtitle">Amount is required. Passenger name, phone, and date/time are optional.</string>
+    <string name="manual_telebirr_subtitle">Record a manual Telebirr payment (must be strictly less than %1$s ETB).</string>
+    <string name="telebirr_tx_id_optional_label">Transaction ID (Optional)</string>
+    <string name="telebirr_tx_id_placeholder">e.g. DLB8FDJ4C0</string>
+    <string name="payment_datetime_label">Payment Date &amp; Time</string>
+    <string name="action_change_date">Change Date</string>
+    <string name="action_change_time">Change Time</string>
+    <string name="telebirr_threshold_exceeded_error">Telebirr payment must be less than %1$s ETB</string>
+    <string name="telebirr_duplicate_tx_error">Transaction ID %1$s already exists</string>
+
+    <string name="badge_auto_telebirr">Telebirr • Auto</string>
+    <string name="badge_manual_telebirr">Telebirr • Manual</string>
+    <string name="badge_manual_cash">Cash • Manual</string>
+    <string name="edit_payment_title">Edit Payment</string>
+    <string name="delete_payment_confirm_title">Delete Payment?</string>
+    <string name="delete_payment_confirm_message">This payment of %1$s ETB will be permanently deleted.</string>
+
+    <string name="search_transactions_hint">Search name, phone, Txn ID, or date</string>
+    <string name="filter_all">All</string>
+    <string name="filter_telebirr">Telebirr</string>
+    <string name="filter_cash">Cash</string>
+    <string name="filter_date_range">Date Range</string>
+    <string name="filter_clear">Clear</string>
+    <string name="filter_no_matches_title">No matching transactions</string>
+    <string name="filter_no_matches_subtitle">Try clearing your search query or date range filter.</string>
+    <string name="date_range_picker_title">Select Date Range</string>
+
+    <string name="settings_sms_permission_title">Telebirr SMS (127) Access</string>
+    <string name="settings_sms_granted">Enabled — Incoming 127 Telebirr SMS auto-detect locally</string>
+    <string name="settings_sms_denied">SMS permission is needed so TATE can read only incoming Telebirr SMS from 127 locally on your phone. Nothing leaves your device.</string>
+    <string name="settings_sms_grant_cta">Allow SMS</string>
+    <string name="settings_sms_open_app_settings">App Settings</string>
+
+    <string name="settings_alerts_section">Payment Alerts</string>
+    <string name="settings_mute_all_alerts">Mute All Alerts</string>
+    <string name="settings_alert_sound">Sound Alert</string>
+    <string name="settings_alert_sound_desc">Plays your phone\'s default notification sound</string>
+    <string name="settings_alert_vibration">Vibration Alert</string>
+    <string name="settings_alert_vibration_desc">Vibrates when a qualifying payment arrives</string>
+
+    <!-- Phase 3: Trips, Reports Categories, Charts & Export -->
+    <string name="trips_instant_reset_hint">Tapping New Trip immediately closes the current trip and starts a fresh one without confirmation. Active trips auto-close at midnight (Addis Ababa time).</string>
+    <string name="trips_quick_reset_no_route">Quick Reset</string>
+    <string name="trip_edit_route_title">Trip Route (Optional)</string>
+    <string name="trip_started_banner">Started Trip #%1$d</string>
+
+    <string name="report_cat_daily">Daily</string>
+    <string name="report_cat_weekly">Weekly</string>
+    <string name="report_cat_monthly">Monthly</string>
+    <string name="report_cat_yearly">Yearly</string>
+    <string name="report_cat_trip">Trip</string>
+
+    <string name="report_combined_income">Combined Income</string>
+    <string name="report_transaction_count">Transactions</string>
+    <string name="report_avg_per_passenger">Avg / Passenger</string>
+    <string name="report_income_breakdown">Income Breakdown</string>
+    <string name="report_highest_day">Highest Income Day</string>
+    <string name="report_lowest_day">Lowest Income Day</string>
+    <string name="report_period_breakdown">Detailed Breakdown</string>
+    <string name="report_weekly_breakdown">Weekly Breakdown</string>
+    <string name="report_monthly_breakdown">Monthly Breakdown</string>
+    <string name="report_yearly_breakdown">Yearly Breakdown</string>
+    <string name="report_trip_breakdown">Trip History &amp; Income</string>
+    <string name="report_tx_count_short">%1$d tx</string>
+
+    <string name="chart_income_title">Income Comparison (Telebirr vs Cash)</string>
+    <string name="chart_passengers_title">Passenger Count</string>
+    <string name="chart_empty_data">No chart data for the selected range</string>
+
+    <string name="export_pdf_button">PDF</string>
+    <string name="export_excel_button">Excel (.xlsx)</string>
+    <string name="export_dialog_title">Export Report</string>
+    <string name="export_save_device">Save to Device</string>
+    <string name="export_share">Share</string>
+    <string name="export_saved_success">Report saved to device</string>
+    <string name="export_failed_error">Could not export report</string>
+
+    <!-- Phase 4: Security, PIN Change/Recovery & Offline Activation -->
+    <string name="activation_screen_title">TATE Offline Activation</string>
+    <string name="activation_screen_subtitle">Developer authorization is required before using TATE. Verification works completely offline.</string>
+    <string name="activation_step_copy_share">1. Copy or share your unique Installation ID below with the developer.</string>
+    <string name="activation_step_paste_verify">2. Paste your signed activation token below and tap Activate.</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_share">Share</string>
+    <string name="action_paste">Paste</string>
+    <string name="action_activate_app">Activate TATE</string>
+    <string name="copied_to_clipboard">Copied to clipboard</string>
+    <string name="share_installation_id_subject">TATE Installation ID</string>
+    <string name="activation_error_invalid_format">Invalid activation token format</string>
+    <string name="activation_error_invalid_signature">Invalid activation signature</string>
+    <string name="activation_error_wrong_installation">Token belongs to a different installation</string>
+    <string name="activation_error_expired">Activation token has expired</string>
+    <string name="activation_error_already_used">This activation token has already been used</string>
+    <string name="activation_error_already_activated">This installation is already activated</string>
+    <string name="activation_success_message">TATE activated successfully</string>
+
+    <string name="settings_change_pin">Change PIN</string>
+    <string name="change_pin_title">Change Report PIN</string>
+    <string name="current_pin_label">Current PIN</string>
+    <string name="new_pin_label">New PIN (at least 4 digits)</string>
+    <string name="confirm_new_pin_label">Confirm New PIN</string>
+    <string name="pin_changed_success">PIN updated</string>
+    <string name="incorrect_current_pin_error">Incorrect current PIN</string>
+    <string name="settings_create_recovery_code">Create Recovery Code</string>
+    <string name="create_recovery_title">Create Recovery Code</string>
+    <string name="create_recovery_desc">Enter your current PIN to generate a new unique recovery code and invalidate the old one.</string>
+    <string name="action_create_code">Create Code</string>
+
+    <string name="recovery_mode_subtitle">Enter your recovery code and choose a new PIN.</string>
+    <string name="action_recover_and_set_pin">Verify &amp; Set New PIN</string>
+    <string name="pin_recovered_success">New PIN created</string>
+
+    <!-- Phase 5: Permissions Explanation, Battery Optimization & Distribution Fallbacks -->
+    <string name="sms_rationale_dialog_title">Why Telebirr SMS (127) Permission?</string>
+    <string name="sms_rationale_dialog_body">TATE requests RECEIVE_SMS only to detect incoming 127 Telebirr payment confirmations locally offline. Personal messages are never read or uploaded. Because SMS permission may be restricted on some Android versions or distribution channels, you can always use Notification Access or Manual Telebirr entry instead.</string>
+    <string name="settings_permissions_why_title">Why TATE Needs Permissions</string>
+    <string name="settings_permissions_why_body">• SMS (127): Auto-reads incoming Telebirr SMS locally (optional — Notification Access &amp; Manual Telebirr work if unavailable on your Android version or store channel).\n• Notification Access: Reads incoming Telebirr alerts locally without needing SMS permission.\n• Vibration &amp; Sound: Alerts you immediately on qualifying payments while driving.\n• Biometrics: Optional Reports unlock (PIN always works if unavailable or denied).\n• Device Boot: Resumes scheduled midnight trip closure and daily reports after reboot.</string>
+    <string name="settings_battery_title">Battery Optimization</string>
+    <string name="settings_battery_unrestricted">Unrestricted — background SMS &amp; midnight reports run reliably</string>
+    <string name="settings_battery_optimized">Optimized — battery saver may delay background SMS or midnight trip closure</string>
+    <string name="settings_battery_open_settings">Battery Settings</string>
+</resources>
