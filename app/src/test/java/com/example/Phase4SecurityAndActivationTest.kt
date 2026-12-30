@@ -133,15 +133,20 @@ class Phase4SecurityAndActivationTest {
         val nowMs = 1_797_365_600_000L
         val nowSec = nowMs / 1000L
 
+        val wrongKeyTokenId = "11111111-1111-4111-8111-111111111111"
+        val validTokenIdA = "22222222-2222-4222-8222-222222222222"
+        val expiredTokenId = "33333333-3333-4333-8333-333333333333"
+        val secondTokenIdA = "44444444-4444-4444-8444-444444444444"
+
         // 1. Invalid signature (signed by wrong private key)
-        val wrongKeyToken = TestActivationSigner.signToken(attackerPair, idA, nowSec - 60, nowSec + 3600, "TOK-WRONGKEY")
+        val wrongKeyToken = TestActivationSigner.signToken(attackerPair, idA, nowSec - 60, nowSec + 3600, wrongKeyTokenId)
         assertEquals(
             ActivationVerificationResult.Invalid(ActivationFailureReason.INVALID_SIGNATURE),
             repoA.verifyActivation(wrongKeyToken, nowMillis = nowMs),
         )
 
         // 2. Altered token (tamper signature middle char and tamper payload char)
-        val validTokenA = TestActivationSigner.signToken(signerPair, idA, nowSec - 60, nowSec + 3600, "TOK-VALIDA")
+        val validTokenA = TestActivationSigner.signToken(signerPair, idA, nowSec - 60, nowSec + 3600, validTokenIdA)
         val parts = validTokenA.split(".")
         val sigChars = parts[2].toCharArray()
         val sigMid = sigChars.size / 2
@@ -156,10 +161,13 @@ class Phase4SecurityAndActivationTest {
         payloadChars[payMid] = if (payloadChars[payMid] == 'A') 'B' else 'A'
         val tamperedPayloadToken = "${parts[0]}.${String(payloadChars)}.${parts[2]}"
         val tamperedPayloadResult = repoA.verifyActivation(tamperedPayloadToken, nowMillis = nowMs)
-        assertTrue(tamperedPayloadResult is ActivationVerificationResult.Invalid)
+        assertEquals(
+            ActivationVerificationResult.Invalid(ActivationFailureReason.INVALID_SIGNATURE),
+            tamperedPayloadResult,
+        )
 
         // 3. Expired token
-        val expiredToken = TestActivationSigner.signToken(signerPair, idA, nowSec - 7200, nowSec - 1, "TOK-EXP")
+        val expiredToken = TestActivationSigner.signToken(signerPair, idA, nowSec - 7200, nowSec - 1, expiredTokenId)
         assertEquals(
             ActivationVerificationResult.Invalid(ActivationFailureReason.EXPIRED),
             repoA.verifyActivation(expiredToken, nowMillis = nowMs),
@@ -176,7 +184,7 @@ class Phase4SecurityAndActivationTest {
         assertTrue(repoA.observeSettings().first().isActivated)
 
         // 6. Reusing the same token or activating a second time on installation A is rejected
-        val secondTokenA = TestActivationSigner.signToken(signerPair, idA, nowSec - 60, nowSec + 7200, "TOK-SECOND")
+        val secondTokenA = TestActivationSigner.signToken(signerPair, idA, nowSec - 60, nowSec + 7200, secondTokenIdA)
         assertEquals(
             ActivationVerificationResult.Invalid(ActivationFailureReason.ALREADY_ACTIVATED),
             repoA.verifyActivation(validTokenA, nowMillis = nowMs),
@@ -186,10 +194,15 @@ class Phase4SecurityAndActivationTest {
             repoA.verifyActivation(secondTokenA, nowMillis = nowMs),
         )
 
-        // 7. Replaying consumed tokenId even if isActivated were false in a fresh settings check is blocked by used_activation_tokens
-        val replayDb = dbA
-        val replayResult = replayDb.usedActivationTokenDao().existsByDigestOrTokenId("nonexistent", "TOK-VALIDA")
+        // 7. Replaying consumed tokenId even if isActivated were false is blocked by used_activation_tokens
+        val replayResult = dbA.usedActivationTokenDao().existsByDigestOrTokenId("nonexistent", validTokenIdA)
         assertTrue(replayResult)
+        val settingsBeforeReplay = dbA.settingsDao().getSettings()!!
+        dbA.settingsDao().upsertSettings(settingsBeforeReplay.copy(isActivated = false))
+        assertEquals(
+            ActivationVerificationResult.Invalid(ActivationFailureReason.TOKEN_ALREADY_USED),
+            repoA.verifyActivation(validTokenA, nowMillis = nowMs),
+        )
 
         dbA.close()
         dbB.close()
