@@ -24,6 +24,7 @@ import com.example.domain.model.AppLanguage
 import com.example.domain.model.AppThemeMode
 import com.example.domain.security.KeystoreManager
 import com.example.domain.security.KeystoreWrappedPayload
+import com.example.platform.SmsPermissionHelper
 import com.example.ui.MainViewModel
 import java.io.File
 import kotlinx.coroutines.flow.first
@@ -59,6 +60,7 @@ class Phase1UiRobolectricTest {
     @Test
     fun `welcome screen, skippable tutorial, required driver setup, and 7-screen navigation work end to end`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
+        SmsPermissionHelper.markFirstLaunchPromptShown(context)
         val db = TateDatabase.createInMemory(context)
         val signerPair = TestActivationSigner.generateKeyPair()
         val repository = TateRepository(
@@ -197,6 +199,7 @@ class Phase1UiRobolectricTest {
     @Test
     fun `persists onboarding completion, language, and theme across simulated application restart`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
+        SmsPermissionHelper.markFirstLaunchPromptShown(context)
         val dbFile = File(context.cacheDir, "tate_restart_test_${System.nanoTime()}.db")
         dbFile.delete()
 

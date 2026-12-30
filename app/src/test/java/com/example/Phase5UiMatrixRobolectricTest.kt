@@ -21,6 +21,7 @@ import com.example.domain.model.AppLanguage
 import com.example.domain.model.AppThemeMode
 import com.example.domain.security.KeystoreManager
 import com.example.domain.security.KeystoreWrappedPayload
+import com.example.platform.SmsPermissionHelper
 import com.example.ui.MainViewModel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -55,6 +56,7 @@ class Phase5UiMatrixRobolectricTest {
     @Config(qualifiers = "w320dp-h568dp", sdk = [36])
     fun `small screen, large font 1_85x, Amharic and English, Dark mode, SMS rationale, and Battery Optimization work`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
+        SmsPermissionHelper.markFirstLaunchPromptShown(context)
         val db = TateDatabase.createInMemory(context)
         val signerPair = TestActivationSigner.generateKeyPair()
         val repository = TateRepository(
@@ -136,6 +138,7 @@ class Phase5UiMatrixRobolectricTest {
     @Config(qualifiers = "w840dp-h1000dp", sdk = [36])
     fun `large tablet screen shows NavigationRail and switches cleanly across all routes`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
+        SmsPermissionHelper.markFirstLaunchPromptShown(context)
         val db = TateDatabase.createInMemory(context)
         val signerPair = TestActivationSigner.generateKeyPair()
         val repository = TateRepository(

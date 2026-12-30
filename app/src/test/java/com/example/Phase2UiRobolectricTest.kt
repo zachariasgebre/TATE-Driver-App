@@ -24,6 +24,7 @@ import com.example.data.repository.TateRepository
 import com.example.domain.model.AppLanguage
 import com.example.domain.security.KeystoreManager
 import com.example.domain.security.KeystoreWrappedPayload
+import com.example.platform.SmsPermissionHelper
 import com.example.ui.MainViewModel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -57,6 +58,7 @@ class Phase2UiRobolectricTest {
     @Test
     fun `manual Telebirr threshold, Quick Cash dialog, search, filters, edit, delete confirmation, and immutable auto Telebirr work in UI`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
+        SmsPermissionHelper.markFirstLaunchPromptShown(context)
         val db = TateDatabase.createInMemory(context)
         val signerPair = TestActivationSigner.generateKeyPair()
         val repository = TateRepository(

@@ -12,6 +12,22 @@ data class ParsedTelebirrPayment(
     val originalTimestampMillis: Long? = null,
 )
 
+enum class SmsParseRejectionReason {
+    NOT_SENDER_127,
+    EMPTY_BODY,
+    MISSING_TELEBIRR_CONTEXT,
+    OUTGOING_OR_FAILURE,
+    MISSING_INCOMING_KEYWORD,
+    NO_AMOUNT_FOUND,
+    AMOUNT_NOT_BELOW_THRESHOLD,
+    MISSING_TX_ID,
+}
+
+sealed class TelebirrParseResult {
+    data class Accepted(val payment: ParsedTelebirrPayment) : TelebirrParseResult()
+    data class Rejected(val reason: SmsParseRejectionReason) : TelebirrParseResult()
+}
+
 object TelebirrNotificationParser {
 
     private val knownTelebirrPackages = setOf(
@@ -40,7 +56,6 @@ object TelebirrNotificationParser {
         "reversed",
         "refunded",
         "insufficient",
-        "otp",
         "verification code",
         "one-time password",
         "ልከዋል",
@@ -54,6 +69,11 @@ object TelebirrNotificationParser {
         "የማረጋገጫ ኮድ",
     )
 
+    // Use word-boundary matching for short English tokens so unrelated words never trigger false rejections.
+    private val outgoingWordBoundaryPatterns = listOf(
+        Regex("""\botp\b""", RegexOption.IGNORE_CASE),
+    )
+
     private val incomingKeywords = listOf(
         "received",
         "credited",
@@ -65,34 +85,34 @@ object TelebirrNotificationParser {
 
     // Remove balance statements so balance numbers are NEVER mistaken for payment income.
     private val balanceClausePatterns = listOf(
-        Regex("""your\s+current\s+[^.!?፡።\n]*?\bbalance\b[^.!?፡።\n]*""", RegexOption.IGNORE_CASE),
-        Regex("""current\s+(?:e-?money\s+)?account\s+balance[^.!?፡።\n]*""", RegexOption.IGNORE_CASE),
-        Regex("""\bbalance\s+(?:is|:)\s*(?:ETB|Birr|Br)?\s*[0-9,.]+[^.!?፡።\n]*""", RegexOption.IGNORE_CASE),
-        Regex("""(?:አሁን\s+ያለዎት\s+)?ቀሪ\s*ሂሳብ[^.!?፡።\n]*"""),
+        Regex("""your\s+current\s+.*?\bbalance\b.*?(?:፡፡|[.!?።\n]|$)""", RegexOption.IGNORE_CASE),
+        Regex("""current\s+(?:e-?money\s+)?account\s+balance.*?(?:፡፡|[.!?።\n]|$)""", RegexOption.IGNORE_CASE),
+        Regex("""\bbalance\s+(?:is|:)\s*(?:ETB\.?|Birr|Br\.?)?\s*[0-9,.]+.*?(?:፡፡|[.!?።\n]|$)""", RegexOption.IGNORE_CASE),
+        Regex("""(?:አሁን\s+ያለዎት\s+)?ቀሪ\s*ሂሳብዎ?.*?(?:፡፡|[.!?።\n]|$)"""),
     )
 
     private val amountPatterns = listOf(
-        Regex("""(?:received|credited|deposited)\s+(?:ETB|Birr|Br)\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)""", RegexOption.IGNORE_CASE),
-        Regex("""([0-9][0-9,]*(?:\.[0-9]{1,2})?)\s*ብር\s*(?:በ\s*[0-9]{1,2}[/-][0-9]{1,2}[/-][0-9]{4}[^.!?፡።\n]*)?\s*ተቀብለዋል"""),
-        Regex("""(?:ETB|Birr|Br)\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)""", RegexOption.IGNORE_CASE),
-        Regex("""([0-9][0-9,]*(?:\.[0-9]{1,2})?)\s*(?:ETB|Birr|Br|ብር)""", RegexOption.IGNORE_CASE),
+        Regex("""(?:received|credited|deposited)\s+(?:ETB\.?|Birr|Br\.?)\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)""", RegexOption.IGNORE_CASE),
+        Regex("""([0-9][0-9,]*(?:\.[0-9]{1,2})?)\s*ብር\s*(?:በ\s*[0-9]{1,2}[/-][0-9]{1,2}[/-][0-9]{4}[^.!?።\n]*)?\s*ተቀብለዋል"""),
+        Regex("""(?:ETB\.?|Birr|Br\.?)\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)""", RegexOption.IGNORE_CASE),
+        Regex("""([0-9][0-9,]*(?:\.[0-9]{1,2})?)\s*(?:ETB\.?|Birr|Br\.?|ብር)""", RegexOption.IGNORE_CASE),
         Regex("""ብር\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)"""),
     )
 
     private val txIdPatterns = listOf(
         Regex(
-            """(?:transaction\s*(?:number|id|no\.?)|txn\s*(?:id|no\.?)|ref(?:erence)?(?:\s*no\.?)?)\s*(?:is|:|#|-)?\s*([A-Z0-9]{6,24})""",
+            """(?:transaction\s*(?:number|id|no\.?)|txn\s*(?:id|no\.?)|ref(?:erence)?(?:\s*no\.?)?)\s*(?:is|:|፡|#|-)?\s*([A-Z0-9]{6,24})""",
             RegexOption.IGNORE_CASE,
         ),
         Regex(
-            """(?:የሂሳብ\s*እንቅስቃሴ\s*ቁጥር(?:ዎ)?|የግብይት\s*(?:ቁጥር|መለያ))\s*(?:is|:|#|-)?\s*([A-Z0-9]{6,24})""",
+            """(?:የሂሳብ\s*እንቅስቃሴ\s*ቁጥር(?:ዎ)?|የግብይት\s*(?:ቁጥር(?:ዎ)?|መለያ))\s*(?:is|:|፡|#|-)?\s*([A-Z0-9]{6,24})""",
         ),
         Regex("""\b((?:BL|DL|TX)[A-Z0-9]{6,18})\b"""),
     )
 
     // Extracts payer name and optional masked/full phone ONLY from "from ..." / "ከ ..." (never greeting).
     private val senderWithParensPattern = Regex(
-        """(?:from|ከ)\s+([^(.!?።፡\n]{2,60}?)\s*\(\s*([+0-9*xX]{7,16})\s*\)""",
+        """(?:from\s+|ከ\s*)([^(.!?።፡\n]{2,60}?)\s*\(\s*([+0-9*xX]{7,16})\s*\)""",
         RegexOption.IGNORE_CASE,
     )
 
@@ -102,7 +122,7 @@ object TelebirrNotificationParser {
     )
 
     private val amharicSenderNoParensPattern = Regex(
-        """ከ\s+([^\s.,።፡(0-9]+(?:\s+[^\s.,።፡(0-9]+){0,3})(?=\s+(?:[0-9]|ብር|ETB|በ\s*\d))""",
+        """ከ\s*([^\s.,።፡(0-9]+(?:\s+[^\s.,።፡(0-9]+){0,3})(?=\s+(?:[0-9]|ብር|ETB|በ\s*\d))""",
     )
 
     private val maskedOrFullPhonePattern = Regex("""(?:\+?251|0)?(?:9|7)[0-9*xX]{6,10}""")
@@ -116,8 +136,26 @@ object TelebirrNotificationParser {
 
     fun isTelebirrSender127(sender: String?): Boolean {
         if (sender.isNullOrBlank()) return false
-        val normalized = sender.trim().removePrefix("+")
+        val normalized = sender
+            .trim { it.isWhitespace() || it == '\u00A0' || it == '\u200B' || it == '\uFEFF' }
+            .removePrefix("+")
         return normalized == "127"
+    }
+
+    fun parseSmsWithResult(
+        sender: String?,
+        body: String?,
+        thresholdEtb: Double,
+        timeZone: TimeZone = com.example.domain.calendar.EthiopicCalendarConverter.ETHIOPIA_TIME_ZONE,
+    ): TelebirrParseResult {
+        if (!isTelebirrSender127(sender)) {
+            return TelebirrParseResult.Rejected(SmsParseRejectionReason.NOT_SENDER_127)
+        }
+        return parseInternalWithResult(
+            combinedRaw = body.orEmpty(),
+            thresholdEtb = thresholdEtb,
+            timeZone = timeZone,
+        )
     }
 
     fun parseSmsIfQualifies(
@@ -126,13 +164,7 @@ object TelebirrNotificationParser {
         thresholdEtb: Double,
         timeZone: TimeZone = com.example.domain.calendar.EthiopicCalendarConverter.ETHIOPIA_TIME_ZONE,
     ): ParsedTelebirrPayment? {
-        if (!isTelebirrSender127(sender)) return null
-        return parseInternal(
-            isTrustedSource = true,
-            combinedRaw = body.orEmpty(),
-            thresholdEtb = thresholdEtb,
-            timeZone = timeZone,
-        )
+        return (parseSmsWithResult(sender, body, thresholdEtb, timeZone) as? TelebirrParseResult.Accepted)?.payment
     }
 
     fun parseIfQualifies(
@@ -153,23 +185,22 @@ object TelebirrNotificationParser {
 
         if (!isTelebirrSource) return null
 
-        return parseInternal(
-            isTrustedSource = true,
+        return (parseInternalWithResult(
             combinedRaw = combinedRaw,
             thresholdEtb = thresholdEtb,
             timeZone = timeZone,
-        )
+        ) as? TelebirrParseResult.Accepted)?.payment
     }
 
-    private fun parseInternal(
-        isTrustedSource: Boolean,
+    private fun parseInternalWithResult(
         combinedRaw: String,
         thresholdEtb: Double,
         timeZone: TimeZone,
-    ): ParsedTelebirrPayment? {
-        if (!isTrustedSource) return null
+    ): TelebirrParseResult {
         val normalized = combinedRaw.replace(Regex("""\s+"""), " ").trim()
-        if (normalized.isBlank()) return null
+        if (normalized.isBlank()) {
+            return TelebirrParseResult.Rejected(SmsParseRejectionReason.EMPTY_BODY)
+        }
 
         val lower = normalized.lowercase(Locale.US)
         val hasTelebirrWordOrEthio = lower.contains("telebirr") ||
@@ -181,35 +212,45 @@ object TelebirrNotificationParser {
             lower.contains("transaction number") ||
             normalized.contains("የግብይት ቁጥር")
 
-        if (!hasTelebirrWordOrEthio) return null
+        if (!hasTelebirrWordOrEthio) {
+            return TelebirrParseResult.Rejected(SmsParseRejectionReason.MISSING_TELEBIRR_CONTEXT)
+        }
 
         // Reject outgoing, failed, reversed, or OTP SMS
-        if (outgoingOrFailureKeywords.any { lower.contains(it) || normalized.contains(it) }) {
-            return null
+        if (outgoingOrFailureKeywords.any { lower.contains(it) || normalized.contains(it) } ||
+            outgoingWordBoundaryPatterns.any { it.containsMatchIn(normalized) }
+        ) {
+            return TelebirrParseResult.Rejected(SmsParseRejectionReason.OUTGOING_OR_FAILURE)
         }
 
         // Must explicitly state an incoming payment
         if (incomingKeywords.none { lower.contains(it) || normalized.contains(it) }) {
-            return null
+            return TelebirrParseResult.Rejected(SmsParseRejectionReason.MISSING_INCOMING_KEYWORD)
         }
 
         // Strip balance statement(s) BEFORE extracting payment amount
         val paymentPortion = stripBalanceClause(normalized)
-        val amount = extractAmount(paymentPortion) ?: return null
-        if (amount <= 0.0 || amount >= thresholdEtb) return null
+        val amount = extractAmount(paymentPortion)
+            ?: return TelebirrParseResult.Rejected(SmsParseRejectionReason.NO_AMOUNT_FOUND)
+        if (amount <= 0.0 || amount >= thresholdEtb) {
+            return TelebirrParseResult.Rejected(SmsParseRejectionReason.AMOUNT_NOT_BELOW_THRESHOLD)
+        }
 
-        val txId = extractTxId(normalized) ?: return null
+        val txId = extractTxId(normalized)
+            ?: return TelebirrParseResult.Rejected(SmsParseRejectionReason.MISSING_TX_ID)
         val (senderName, phoneFromParens) = extractSenderAndPhone(normalized)
         val phone = phoneFromParens ?: maskedOrFullPhonePattern.find(paymentPortion)?.value
         val originalTimestamp = extractDateTimeMillis(paymentPortion, timeZone)
             ?: extractDateTimeMillis(normalized, timeZone)
 
-        return ParsedTelebirrPayment(
-            transactionId = txId.uppercase(Locale.US),
-            amountEtb = kotlin.math.round(amount * 100.0) / 100.0,
-            senderName = senderName,
-            senderPhone = phone,
-            originalTimestampMillis = originalTimestamp,
+        return TelebirrParseResult.Accepted(
+            ParsedTelebirrPayment(
+                transactionId = txId.uppercase(Locale.US),
+                amountEtb = kotlin.math.round(amount * 100.0) / 100.0,
+                senderName = senderName,
+                senderPhone = phone,
+                originalTimestampMillis = originalTimestamp,
+            )
         )
     }
 

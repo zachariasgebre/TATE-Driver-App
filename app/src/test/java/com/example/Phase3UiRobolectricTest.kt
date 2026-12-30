@@ -21,6 +21,7 @@ import com.example.data.repository.TateRepository
 import com.example.domain.model.AppLanguage
 import com.example.domain.security.KeystoreManager
 import com.example.domain.security.KeystoreWrappedPayload
+import com.example.platform.SmsPermissionHelper
 import com.example.ui.MainViewModel
 import kotlinx.coroutines.flow.first
 import org.junit.Assert.assertTrue
@@ -53,6 +54,7 @@ class Phase3UiRobolectricTest {
     @Test
     fun `instant New Trip without dialog, Trips route reset, 5 report tabs, charts, and export dialog work in UI`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
+        SmsPermissionHelper.markFirstLaunchPromptShown(context)
         val db = TateDatabase.createInMemory(context)
         val signerPair = TestActivationSigner.generateKeyPair()
         val repository = TateRepository(

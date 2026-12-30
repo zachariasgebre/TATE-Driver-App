@@ -317,4 +317,9 @@
     <string name="settings_battery_unrestricted">ያልተገደበ — የጀርባ SMS እና የእኩለ ሌሊት ሪፖርት በትክክል ይሰራሉ</string>
     <string name="settings_battery_optimized">ተገድቧል — የስልክ ባትሪ ቆጣቢ የጀርባ SMS ማወቂያን ሊያዘገይ ይችላል</string>
     <string name="settings_battery_open_settings">የባትሪ ቅንብር</string>
+    <string name="sms_rationale_not_now">አሁን አይደለም</string>
+    <string name="sms_denied_dialog_title">ራስ-ሰር የቴሌብር SMS ማወቂያ ጠፍቷል</string>
+    <string name="sms_denied_dialog_body">ያለ SMS (RECEIVE_SMS) ፈቃድ TATE ከ 127 የሚመጡ የቴሌብር ክፍያዎችን በራስ-ሰር መመዝገብ አይችልም። ይህንን ለማብራት የመተግበሪያ ቅንብርን ይክፈቱ፣ ወይም የማሳወቂያ መዳረሻን (Notification Access) እና በእጅ ቴሌብር መመዝገብን መጠቀም ይችላሉ።</string>
+    <string name="sms_permanently_denied_status">የSMS ፈቃድ ተከልክሏል — ራስ-ሰር የቴሌብር ማወቂያ አይሰራም። ከመተግበሪያ ቅንብር ያብሩት።</string>
+    <string name="sms_retry_cta">እንደገና ጠይቅ</string>
 </resources>

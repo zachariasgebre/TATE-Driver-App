@@ -74,8 +74,9 @@ import com.example.domain.model.CalendarSystem
 import com.example.domain.model.DriverProfile
 import com.example.domain.model.ReportSecurityState
 import com.example.platform.BiometricAuthHelper
+import com.example.platform.SmsPermissionHelper
+import com.example.platform.SmsPermissionStatus
 import com.example.platform.TelebirrNotificationListenerService
-import com.example.platform.TelebirrSmsReceiver
 import android.widget.Toast
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.rounded.ContentCopy
@@ -116,11 +117,11 @@ fun SettingsScreen(
     var notificationEnabled by remember {
         mutableStateOf(TelebirrNotificationListenerService.isNotificationAccessEnabled(context))
     }
-    var smsPermissionGranted by remember {
-        mutableStateOf(TelebirrSmsReceiver.hasReceiveSmsPermission(context))
+    var smsPermissionStatus by remember {
+        mutableStateOf(SmsPermissionHelper.getStatus(context))
     }
-    var smsPermissionDeniedOnce by remember { mutableStateOf(false) }
     var showSmsRationaleDialog by remember { mutableStateOf(false) }
+    var showSmsDeniedDialog by remember { mutableStateOf(false) }
     var ignoringBatteryOptimizations by remember {
         mutableStateOf(isIgnoringBatteryOptimizations(context))
     }
@@ -128,9 +129,10 @@ fun SettingsScreen(
     val smsPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
     ) { granted ->
-        smsPermissionGranted = granted
+        val updatedStatus = SmsPermissionHelper.recordPermissionResult(context, granted)
+        smsPermissionStatus = updatedStatus
         if (!granted) {
-            smsPermissionDeniedOnce = true
+            showSmsDeniedDialog = true
         }
     }
 
@@ -139,8 +141,8 @@ fun SettingsScreen(
             if (event == Lifecycle.Event.ON_RESUME) {
                 notificationEnabled =
                     TelebirrNotificationListenerService.isNotificationAccessEnabled(context)
-                smsPermissionGranted =
-                    TelebirrSmsReceiver.hasReceiveSmsPermission(context)
+                smsPermissionStatus =
+                    SmsPermissionHelper.getStatus(context)
                 ignoringBatteryOptimizations =
                     isIgnoringBatteryOptimizations(context)
             }
@@ -359,10 +361,12 @@ fun SettingsScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
+                    val smsGranted = smsPermissionStatus == SmsPermissionStatus.GRANTED
+                    val smsPermDenied = smsPermissionStatus == SmsPermissionStatus.PERMANENTLY_DENIED
                     Icon(
                         imageVector = Icons.Rounded.Sms,
                         contentDescription = null,
-                        tint = if (smsPermissionGranted) {
+                        tint = if (smsGranted) {
                             MaterialTheme.colorScheme.primary
                         } else {
                             MaterialTheme.colorScheme.secondary
@@ -374,27 +378,37 @@ fun SettingsScreen(
                             style = MaterialTheme.typography.titleSmall,
                         )
                         Text(
-                            text = if (smsPermissionGranted) {
-                                appString(R.string.settings_sms_granted)
-                            } else {
-                                appString(R.string.settings_sms_denied)
+                            text = when (smsPermissionStatus) {
+                                SmsPermissionStatus.GRANTED -> appString(R.string.settings_sms_granted)
+                                SmsPermissionStatus.PERMANENTLY_DENIED -> appString(R.string.sms_permanently_denied_status)
+                                SmsPermissionStatus.DENIED_CAN_RETRY,
+                                SmsPermissionStatus.NOT_REQUESTED,
+                                -> appString(R.string.settings_sms_denied)
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    if (!smsPermissionGranted) {
+                    if (!smsGranted) {
                         OutlinedButton(
-                            onClick = { showSmsRationaleDialog = true },
+                            onClick = {
+                                if (smsPermDenied) {
+                                    showSmsDeniedDialog = true
+                                } else {
+                                    showSmsRationaleDialog = true
+                                }
+                            },
                             modifier = Modifier
-                                .height(48.dp)
+                                .heightIn(min = 48.dp)
                                 .testTag("settings_sms_permission_button"),
                         ) {
                             Text(
-                                if (smsPermissionDeniedOnce) {
-                                    appString(R.string.settings_sms_open_app_settings)
-                                } else {
-                                    appString(R.string.settings_sms_grant_cta)
+                                when (smsPermissionStatus) {
+                                    SmsPermissionStatus.PERMANENTLY_DENIED -> appString(R.string.settings_sms_open_app_settings)
+                                    SmsPermissionStatus.DENIED_CAN_RETRY -> appString(R.string.sms_retry_cta)
+                                    SmsPermissionStatus.NOT_REQUESTED,
+                                    SmsPermissionStatus.GRANTED,
+                                    -> appString(R.string.settings_sms_grant_cta)
                                 }
                             )
                         }
@@ -918,7 +932,10 @@ fun SettingsScreen(
 
     if (showSmsRationaleDialog) {
         AlertDialog(
-            onDismissRequest = { showSmsRationaleDialog = false },
+            onDismissRequest = {
+                SmsPermissionHelper.markFirstLaunchPromptShown(context)
+                showSmsRationaleDialog = false
+            },
             title = {
                 Text(
                     text = appString(R.string.sms_rationale_dialog_title),
@@ -933,35 +950,58 @@ fun SettingsScreen(
             confirmButton = {
                 Button(
                     onClick = {
+                        SmsPermissionHelper.markFirstLaunchPromptShown(context)
                         showSmsRationaleDialog = false
-                        if (smsPermissionDeniedOnce) {
-                            runCatching {
-                                context.startActivity(
-                                    Intent(
-                                        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                                        Uri.fromParts("package", context.packageName, null),
-                                    ).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
-                                )
-                            }
-                        } else {
-                            smsPermissionLauncher.launch(Manifest.permission.RECEIVE_SMS)
-                        }
+                        smsPermissionLauncher.launch(Manifest.permission.RECEIVE_SMS)
                     },
                     modifier = Modifier.testTag("sms_rationale_proceed_button"),
                 ) {
-                    Text(
-                        if (smsPermissionDeniedOnce) {
-                            appString(R.string.settings_sms_open_app_settings)
-                        } else {
-                            appString(R.string.settings_sms_grant_cta)
-                        }
-                    )
+                    Text(appString(R.string.settings_sms_grant_cta))
                 }
             },
             dismissButton = {
                 TextButton(
-                    onClick = { showSmsRationaleDialog = false },
+                    onClick = {
+                        SmsPermissionHelper.markFirstLaunchPromptShown(context)
+                        showSmsRationaleDialog = false
+                    },
                     modifier = Modifier.testTag("sms_rationale_cancel_button"),
+                ) {
+                    Text(appString(R.string.sms_rationale_not_now))
+                }
+            },
+        )
+    }
+
+    if (showSmsDeniedDialog) {
+        AlertDialog(
+            onDismissRequest = { showSmsDeniedDialog = false },
+            title = {
+                Text(
+                    text = appString(R.string.sms_denied_dialog_title),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+            },
+            text = {
+                Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                    Text(appString(R.string.sms_denied_dialog_body))
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showSmsDeniedDialog = false
+                        SmsPermissionHelper.openAppSettings(context)
+                    },
+                    modifier = Modifier.testTag("sms_rationale_open_settings_button"),
+                ) {
+                    Text(appString(R.string.settings_sms_open_app_settings))
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { showSmsDeniedDialog = false },
+                    modifier = Modifier.testTag("sms_denied_dismiss_button"),
                 ) {
                     Text(appString(R.string.action_cancel))
                 }

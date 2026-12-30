@@ -20,6 +20,7 @@ import com.example.data.repository.TateRepository
 import com.example.domain.security.ActivationVerifier
 import com.example.domain.security.KeystoreManager
 import com.example.domain.security.KeystoreWrappedPayload
+import com.example.platform.SmsPermissionHelper
 import com.example.ui.MainViewModel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -54,6 +55,7 @@ class Phase4UiRobolectricTest {
     @Test
     fun `activation gate, Change PIN, recovery code new PIN creation, no auto-lock, and security reset work in UI`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
+        SmsPermissionHelper.markFirstLaunchPromptShown(context)
         val db = TateDatabase.createInMemory(context)
         val signerPair = TestActivationSigner.generateKeyPair()
         val repository = TateRepository(

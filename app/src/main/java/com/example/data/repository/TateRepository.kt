@@ -32,7 +32,9 @@ import com.example.domain.security.InMemoryInstallationIdentityStore
 import com.example.domain.security.InstallationIdentityStore
 import com.example.domain.security.KeystoreManager
 import com.example.domain.security.KeystoreWrappedPayload
+import com.example.domain.telebirr.SmsParseRejectionReason
 import com.example.domain.telebirr.TelebirrNotificationParser
+import com.example.domain.telebirr.TelebirrParseResult
 import java.nio.charset.StandardCharsets
 import java.security.PrivateKey
 import java.security.PublicKey
@@ -51,6 +53,12 @@ class ThresholdExceededException(val thresholdEtb: Double) :
 
 class DuplicateTransactionIdException(val transactionId: String) :
     IllegalArgumentException("Transaction ID $transactionId already exists")
+
+sealed class SmsIngestOutcome {
+    data class Saved(val transaction: TransactionRecord) : SmsIngestOutcome()
+    data object Duplicate : SmsIngestOutcome()
+    data class Rejected(val reason: SmsParseRejectionReason) : SmsIngestOutcome()
+}
 
 class TateRepository(
     private val db: TateDatabase,
@@ -689,26 +697,49 @@ class TateRepository(
         }
     }
 
+    suspend fun ingestTelebirrSmsWithResult(
+        sender: String?,
+        body: String?,
+        receivedAtMillis: Long = System.currentTimeMillis(),
+    ): SmsIngestOutcome {
+        ensureInitialized()
+        val threshold = settingsDao.getSettings()?.telebirrThresholdEtb
+            ?: AppSettings.DEFAULT_TELEBIRR_THRESHOLD_ETB
+        return when (
+            val parseResult = TelebirrNotificationParser.parseSmsWithResult(
+                sender = sender,
+                body = body,
+                thresholdEtb = threshold,
+            )
+        ) {
+            is com.example.domain.telebirr.TelebirrParseResult.Rejected -> {
+                SmsIngestOutcome.Rejected(parseResult.reason)
+            }
+
+            is com.example.domain.telebirr.TelebirrParseResult.Accepted -> {
+                val parsed = parseResult.payment
+                val saved = persistAutoTelebirrPayment(
+                    transactionId = parsed.transactionId,
+                    amountEtb = parsed.amountEtb,
+                    senderName = parsed.senderName,
+                    senderPhone = parsed.senderPhone,
+                    timestamp = parsed.originalTimestampMillis ?: receivedAtMillis,
+                )
+                if (saved != null) {
+                    SmsIngestOutcome.Saved(saved)
+                } else {
+                    SmsIngestOutcome.Duplicate
+                }
+            }
+        }
+    }
+
     suspend fun ingestTelebirrSms(
         sender: String?,
         body: String?,
         receivedAtMillis: Long = System.currentTimeMillis(),
     ): TransactionRecord? {
-        ensureInitialized()
-        val threshold = settingsDao.getSettings()?.telebirrThresholdEtb
-            ?: AppSettings.DEFAULT_TELEBIRR_THRESHOLD_ETB
-        val parsed = TelebirrNotificationParser.parseSmsIfQualifies(
-            sender = sender,
-            body = body,
-            thresholdEtb = threshold,
-        ) ?: return null
-        return persistAutoTelebirrPayment(
-            transactionId = parsed.transactionId,
-            amountEtb = parsed.amountEtb,
-            senderName = parsed.senderName,
-            senderPhone = parsed.senderPhone,
-            timestamp = parsed.originalTimestampMillis ?: receivedAtMillis,
-        )
+        return (ingestTelebirrSmsWithResult(sender, body, receivedAtMillis) as? SmsIngestOutcome.Saved)?.transaction
     }
 
     suspend fun ingestTelebirrNotification(

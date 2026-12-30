@@ -317,4 +317,9 @@
     <string name="settings_battery_unrestricted">Unrestricted — background SMS &amp; midnight reports run reliably</string>
     <string name="settings_battery_optimized">Optimized — battery saver may delay background SMS or midnight trip closure</string>
     <string name="settings_battery_open_settings">Battery Settings</string>
+    <string name="sms_rationale_not_now">Not Now</string>
+    <string name="sms_denied_dialog_title">Automatic Telebirr SMS Detection Off</string>
+    <string name="sms_denied_dialog_body">Without RECEIVE_SMS permission, TATE cannot automatically detect incoming 127 Telebirr payments. Open App Settings to enable SMS permission, or use Notification Access and Manual Telebirr entry instead.</string>
+    <string name="sms_permanently_denied_status">SMS permission is blocked — automatic Telebirr detection won\'t work. Enable it in App Settings.</string>
+    <string name="sms_retry_cta">Try Again</string>
 </resources>
