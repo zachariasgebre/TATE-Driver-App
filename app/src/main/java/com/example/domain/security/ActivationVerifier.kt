@@ -90,7 +90,7 @@ object ActivationVerifier {
     // Public Ed25519 SubjectPublicKeyInfo (X.509 DER, 44 bytes, Base64) from Windows Developer Tool.
     // Private signing key stays exclusively in the external Developer Desktop Tool and is NEVER embedded here.
     const val EMBEDDED_PUBLIC_KEY_BASE64 =
-        "MCowBQYDK2VwAyEAKOsr1Y3caAdChH8Zr/1n5Twqg3IjGCBb/sqruIEafHU="
+        "MCowBQYDK2VwAyEAKOsrlY3caAdChH8Zr/ln5Twqg3IjGCBb/sqruIEafHU="
     const val EMBEDDED_KEY_ID = "tate-ed25519-ab0065d1a99e"
 
     fun defaultPublicKey(): PublicKey {

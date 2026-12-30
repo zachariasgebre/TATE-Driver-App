@@ -69,9 +69,11 @@ class CryptoAndActivationTest {
 
     @Test
     fun `embedded Ed25519 public key matches Windows Developer Tool 44-byte X509 SPKI key`() {
-        val expectedSpkiBase64 = "MCowBQYDK2VwAyEAKOsr1Y3caAdChH8Zr/1n5Twqg3IjGCBb/sqruIEafHU="
+        val expectedSpkiBase64 = "MCowBQYDK2VwAyEAKOsrlY3caAdChH8Zr/ln5Twqg3IjGCBb/sqruIEafHU="
         val expectedSpkiBytes = Base64.decode(expectedSpkiBase64, Base64.NO_WRAP)
-        val expectedRawHex = "28eb2bd58ddc680742847f19affd67e53c2a83722318205bfecaabb8811a7c75"
+        val expectedRawHex = "28eb2b958ddc680742847f19aff967e53c2a83722318205bfecaabb8811a7c75"
+        val expectedRawSha256 = "ab0065d1a99e3f7693645c656a5f16161f0c7618367cb0e66a86e1a5195e3c19"
+        val previousWrongKeyBase64 = "MCowBQYDK2VwAyEAKOsr1Y3caAdChH8Zr/1n5Twqg3IjGCBb/sqruIEafHU="
         val oldKeyBase64 = "MCowBQYDK2VwAyEAw/Z6c7lhEm0fGnVlQ5yL4Y00enOjNlw4N5D4oj6cSAk="
 
         val embedded = ActivationVerifier.defaultPublicKey()
@@ -88,9 +90,15 @@ class CryptoAndActivationTest {
         assertEquals(32, extractedRaw!!.size)
         assertArrayEquals(hexToBytes(expectedRawHex), extractedRaw)
 
-        // Old mismatched key is no longer trusted as defaultPublicKey
-        val oldKeyBytes = Base64.decode(oldKeyBase64, Base64.NO_WRAP)
-        assertFalse(embedded.encoded.contentEquals(oldKeyBytes))
+        val actualRawSha256 = java.security.MessageDigest.getInstance("SHA-256")
+            .digest(extractedRaw)
+            .joinToString("") { "%02x".format(it) }
+        assertEquals(expectedRawSha256, actualRawSha256)
+        assertTrue(ActivationVerifier.EMBEDDED_KEY_ID.endsWith(actualRawSha256.take(12)))
+
+        // Previous mistaken keys are no longer trusted as defaultPublicKey
+        assertFalse(embedded.encoded.contentEquals(Base64.decode(previousWrongKeyBase64, Base64.NO_WRAP)))
+        assertFalse(embedded.encoded.contentEquals(Base64.decode(oldKeyBase64, Base64.NO_WRAP)))
 
         // Corrupted SPKI header or wrong length is rejected
         val badHeader = expectedSpkiBytes.copyOf().apply { this[0] = 0x31 }
